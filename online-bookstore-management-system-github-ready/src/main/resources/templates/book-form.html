@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${pageTitle}">Book Form</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav class="navbar">
+    <div class="brand">📚 Online Bookstore</div>
+    <a th:href="@{/books}" class="btn secondary">Back</a>
+</nav>
+
+<main class="form-container">
+    <div class="card">
+        <h1 th:text="${pageTitle}">Add Book</h1>
+
+        <form th:action="@{/books/save}" th:object="${book}" method="post">
+            <input type="hidden" th:field="*{id}">
+
+            <label>Title</label>
+            <input type="text" th:field="*{title}" required>
+            <small class="field-error" th:errors="*{title}"></small>
+
+            <label>Author</label>
+            <input type="text" th:field="*{author}" required>
+            <small class="field-error" th:errors="*{author}"></small>
+
+            <label>Category</label>
+            <input type="text" th:field="*{category}" required>
+            <small class="field-error" th:errors="*{category}"></small>
+
+            <label>Price</label>
+            <input type="number" step="0.01" min="0" th:field="*{price}" required>
+            <small class="field-error" th:errors="*{price}"></small>
+
+            <label>Stock</label>
+            <input type="number" min="0" th:field="*{stock}" required>
+            <small class="field-error" th:errors="*{stock}"></small>
+
+            <label>Description</label>
+            <textarea rows="5" th:field="*{description}"></textarea>
+
+            <button class="btn primary full" type="submit">Save Book</button>
+        </form>
+    </div>
+</main>
+</body>
+</html>
